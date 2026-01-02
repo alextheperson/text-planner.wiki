@@ -14,7 +14,7 @@ Shapes are written as selectors to target specific shapes that are being drawn o
 3) **By Location (`@##,##`)** – This targets the first shape that overlaps the point `##,##`.
 4) **By Index (`@i###`)** – This targets the `###`th shape in the document.
 ## Commands
-Commands are written as a command name followed by space-separated parameters (`:add 4 6`). A colon at the beginning signifies that the function should be evaluated, while a command lacking a colon can be passed around and executed at a later date (WIP). When used as a parameter, command are wrapped in parentheses (`:add (:sub 5 2) 5` = `8`).
+Commands are written as a command name followed by space-separated parameters (`:add 4 6`). A colon at the beginning signifies that the function should be evaluated, while a command lacking a colon can be passed around and executed at a later date. When used as a parameter, command are wrapped in parentheses (`:add (:sub 5 2) 5` = `8`).
 ## Null
 A null value is simply written `null`.
 # Variables
