@@ -1,6 +1,6 @@
 # Primitive Types
 ## Strings
-Strings can be written inside double quotes (`"Hello World"`). If they are composed entirely of alphabetic characters and isn't "true", "false", or "null", then the quotes can be omitted (`Hello`). Quotes can be escaped with backslashes (`"Hello \"World\""`).
+Strings can be written inside double quotes (`"Hello World"`). If they are composed entirely of alphabetic characters and aren't "true", "false", or "null", then the quotes can be omitted (`Hello`). Quotes can be escaped with backslashes (`"Hello \"World\""`).
 ## Integers
 Integers are simply written with numerals (`123`). In most cases, integers should automatically be cast into floats when needed (but not the other way around).
 ## Floats
