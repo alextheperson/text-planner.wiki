@@ -1,5 +1,3 @@
 # Welcome to the text-planner wiki!
 
-This wiki is composed of two main parts:
-* How to use the text planner
-* How the programming language works.
+This project can be kinda opaque, so hopefully this wiki can help you understand what is going on.
