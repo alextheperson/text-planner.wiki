@@ -1,161 +1,171 @@
-# Creation
+# Command Reference
 
-## `new`
+## Creation
 
-`new text`
+`:new text` Creates a new text element at the cursor with the content 'New Text'.
 
-`new text <STRING>`
+`:new text <STRING>` Creates a new text element at the cursor with the specified content.
 
-`new line`
+`:new line` Creates a new line from the cursor to 5 units down and to the right.
 
-`new line <INT> <INT> <INT> <INT>`
+`:new line <INT> <INT> <INT> <INT>` Creates a line with the specified endpoints.
 
-`new connector`
+`:new connector` Creates a new connector from the cursor to 5 units down and to the right.
 
-`new connector <INT> <INT> <INT> <INT>`
+`:new connector <INT> <INT> <INT> <INT>` Creates a new connector with the specified endpoints.
 
-`new rect`
+`:new rect` Creates a new rectangle at the cursor with a width and height of 5.
 
-`new rect <INT> <INT> <INT> <INT>`
+`:new rect <INT> <INT> <INT> <INT>` Creates a new rectangle with the top left and bottom right corners at the specified points.
 
-`new bookmark`
+`:new bookmark` Creates a new bookmark at the cursor with the name 'New Bookmark'.
 
-`new bookmark <STRING>`
+`:new bookmark <STRING>` Creates a new bookmark at the cursor with the name 'New Bookmark'.
 
-`new button <COMMAND>`
+`:new button <COMMAND>` Creates a button with the name 'New Button' that executes the specified command when pressed.
 
-`new button <COMMAND> <STRING>`
+`:new button <COMMAND> <STRING>` Creates a button with the specified name that executes the specified command when pressed.
 
-`new bracket`
+`:new bracket` Creates a new bracket at the cursor with a height of 3.
 
-`new file`
+`:new file` Creates a new file. **DOES NOT SAVE YOU FILE!** It just deletes everything. Make sure to run `save` first.
 
 # Editing
 
-`del <SHAPE>`
+`:del <SHAPE>` Deletes the specified shape.
 
-`del file <STRING>`
+`:del file <STRING>` Deletes the specified file.
 
-`invisibles`
+`:invisibles` Toggles the visibility of invisible characters. I'm pretty sure this doesn't actually do anything right now.
 
-`border <SHAPE>`
+`:border <SHAPE>` Creates a rectangle that dynamically adapts to the size of a text element using bindings.
 
-`id <SHAPE>`
+`:id <SHAPE>` Gets the id of a shape.
 
 # Binding
 
-`get <SHAPE> <STRING>`
+`:get <SHAPE> <STRING>` Get the current value of the binding on the shape.
 
-`bindables <SHAPE>`
+`:bindables <SHAPE>` List all of the available bindings on the shape.
 
-`bind <SHAPE> <STRING> <COMMAND>`
+`:bind <SHAPE> <STRING> <COMMAND>` Bind the command to the specified binding.
 
-`unbind <SHAPE> <STRING>`
+`:unbind <SHAPE> <STRING>` Remove a bound command from the specified binding.
 
-`set <SHAPE> <STRING> <ANY>`
+`:set <SHAPE> <STRING> <ANY>` Set the binding to a static value.
 
 # Math
 
-`add <FLOAT> <FLOAT>`
+`:add <INT> <INT>`
 
-`sub <FLOAT> <FLOAT>`
+`:add <FLOAT> <FLOAT>`
 
-`mult <FLOAT> <FLOAT>`
+`:sub <INT> <INT>`
 
-`div <FLOAT> <FLOAT>`
+`:sub <FLOAT> <FLOAT>`
 
-`exp <FLOAT> <FLOAT>`
+`:mult <INT> <INT>`
 
-`mod <FLOAT> <FLOAT>`
+`:mult <FLOAT> <FLOAT>`
 
-`floor <FLOAT>`
+`:div <FLOAT> <FLOAT>`
 
-`ceil <FLOAT>`
+`:exp <INT> <INT>`
 
-`round <FLOAT>`
+`:exp <FLOAT> <FLOAT>`
+
+`:mod <INT> <INT>`
+
+`:mod <FLOAT> <FLOAT>`
+
+`:floor <FLOAT>`
+
+`:ceil <FLOAT>`
+
+`:round <FLOAT>`
 
 # Logic
 
-`if <BOOLEAN> <ANY> <ANY>`
+`:if <BOOLEAN> <ANY> <ANY>`
 
-`eq <ANY> <ANY>`
+`:eq <ANY> <ANY>`
 
-`and <BOOLEAN> <BOOLEAN>`
+`:and <BOOLEAN> <BOOLEAN>`
 
-`or <BOOLEAN> <BOOLEAN>`
+`:or <BOOLEAN> <BOOLEAN>`
 
-`not <BOOLEAN>`
+`:not <BOOLEAN>`
 
 # Strings
 
-`concat <STRING> <STRING>`
+`:concat <STRING> <STRING>` Concatenates the two strings.
 
-`startswith <STRING> <STRING>`
+`:startswith <STRING> <STRING>` Returns whether the first string starts with the second string.
 
-`endswith <STRING> <STRING>`
+`:endswith <STRING> <STRING>` Returns whether the first string ends with the second string.
 
-`slice <STRING> <INT> <INT>`
+`:slice <STRING> <INT> <INT>` Returns a substring with the specified start and end indices.
 
-`slice <STRING> <INT>`
+`:slice <STRING> <INT>` Returns the substring from the specified index until the end of the string. Equivalent to `:slice <STRING> <INT> (:sub (:length <STRING>) 1)`.
 
-`section <STRING> <INT> <INT>`
+`:section <STRING> <INT> <INT>` Returns a substring with the specified start and length.
 
-`splice <STRING> <INT> <INT>`
+`:splice <STRING> <INT> <INT>` Returns the string without the substring with the specified start and end indices. Basically the opposite of `slice <STRING> <INT> <INT>`
 
-`length <STRING>`
+`:length <STRING>` Returns the length of the string.
 
-# Types
+# Type Conversion
 
-`string <INT>`
+`:string <INT>`
 
-`string <FLOAT>`
+`:string <FLOAT>`
 
-`string <BOOLEAN>`
+`:string <BOOLEAN>`
 
-`string <NULL>`
+`:string <NULL>`
 
-`string <STRING>`
+`:string <STRING>`
 
-`string <COMMAND>`
+`:string <COMMAND>`
 
-`int <STRING>`
+`:int <STRING>`
 
-`int <BOOLEAN>`
+`:int <BOOLEAN>`
 
-`float <STRING>`
+`:float <STRING>`
 
-`float <INT>`
+`:float <INT>`
 
-`boolean <STRING>`
+`:boolean <STRING>`
 
-`boolean <INT>`
+`:boolean <INT>`
 
-`command <STRING>`
+`:command <STRING>`
 
 # IO
 
-`log <ANY>`
+`:log <ANY>` Logs the input in the console.
 
-`save`
+`:save` Is supposed to save the file if it has a name already, but doesn't seem to work right now.
 
-`save <STRING>`
+`:save <STRING>` Saves the file under the specified name.
 
-`load <STRING>`
+`:load <STRING>` Loads the specified file.
 
-`clear confirm`
+`:clear confirm` Erases all shapes.
 
-`clear`
+`:clear` Does not do anything.
 
-`ls`
+`:ls` Show a list of files. Stows the current document in '$tmp'.
 
-`back`
+`:back` Opens a file from '$tmp'.
 
 # Movement
 
-`goto <INT> <INT>`
+`:goto <INT> <INT>` Moves the cursor to the specified location.
 
-`goto <STRING>`
+`:goto <STRING>` Moves the cursor to a bookmark with the specified name.
 
 # Settings
 
-`keymap dvorak|querty`
+`:keymap dvorak|qwerty` Change the keymap.
