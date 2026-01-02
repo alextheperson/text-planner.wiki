@@ -1,6 +1,4 @@
-# Command Reference
-
-## Creation
+# Creation
 
 `:new text` Creates a new text element at the cursor with the content 'New Text'.
 
